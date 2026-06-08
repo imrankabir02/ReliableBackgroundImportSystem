@@ -38,18 +38,21 @@ Follow [Monica's setup documentation](https://github.com/monicahq/monica#contrib
 
 ### Step 2: Copy My Changes
 
+You can automatically copy all changes using the provided installation script. 
+
+If this submission repository is cloned as a **subfolder inside your Monica CRM root folder**:
 ```bash
-# From this submission repo, copy all files into the Monica project:
-cp -r app/ /path/to/monica/
-cp -r database/ /path/to/monica/
-cp -r resources/ /path/to/monica/
-cp -r tests/ /path/to/monica/
-cp routes/api.php /path/to/monica/routes/
-cp routes/console.php /path/to/monica/routes/
-cp routes/web.php /path/to/monica/routes/
+chmod +x install.sh
+./install.sh
 ```
 
-> **Note:** The `routes/` files are **full replacements** of the originals with my additions merged in. Patch files showing only my changes are available in `docs/*.patch`.
+If it is cloned in a **separate directory**:
+```bash
+chmod +x install.sh
+./install.sh /path/to/monica
+```
+
+> **Note:** The `routes/` files copied are **full replacements** of the originals with my additions merged in. Patch files showing only my changes are available in `docs/*.patch`.
 
 ### Step 3: Run Migrations
 
@@ -423,20 +426,21 @@ You can run the tests in a completely clean, isolated environment using Docker a
 docker compose up --build --exit-code-from test-verifier
 ```
 
-### Method 3: Manual Local Integration & Run
+### Method 3: Local Integration & Run
 
-If you want to run the tests or the application manually in your local Monica CRM instance, follow these steps:
+If you want to run the tests or the application in your local Monica CRM instance, follow these steps:
 
-1. **Copy the files to their respective locations in the Monica CRM root directory**:
-   ```bash
-   cp -r app/* [path-to-monica-crm-root]/app/
-   cp -r database/migrations/* [path-to-monica-crm-root]/database/migrations/
-   cp -r resources/js/Pages/Vault/Import/* [path-to-monica-crm-root]/resources/js/Pages/Vault/Import/ 2>/dev/null || true
-   cp -r tests/Feature/* [path-to-monica-crm-root]/tests/Feature/
-   cp routes/api.php [path-to-monica-crm-root]/routes/api.php
-   cp routes/console.php [path-to-monica-crm-root]/routes/console.php
-   cp routes/web.php [path-to-monica-crm-root]/routes/web.php
-   ```
+1. **Integrate the submission files into the Monica CRM root directory**:
+   * If this submission repository is cloned as a **subfolder inside your Monica CRM root folder**:
+     ```bash
+     chmod +x install.sh
+     ./install.sh
+     ```
+   * If it is cloned in a **separate directory**:
+     ```bash
+     chmod +x install.sh
+     ./install.sh /path/to/monica
+     ```
 
 2. **Navigate to the Monica CRM root directory and run migrations**:
    ```bash
