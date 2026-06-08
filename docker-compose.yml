@@ -1,0 +1,6 @@
+services:
+  test-verifier:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: monica-import-verifier

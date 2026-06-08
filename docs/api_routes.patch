@@ -1,0 +1,33 @@
+diff --git a/routes/api.php b/routes/api.php
+index 6c24b554..fb57bc8a 100644
+--- a/routes/api.php
++++ b/routes/api.php
+@@ -2,6 +2,7 @@
+ 
+ use App\Domains\Settings\ManageUsers\Api\Controllers\UserController;
+ use App\Domains\Vault\ManageVault\Api\Controllers\VaultController;
++use App\Http\Controllers\ImportController;
+ use Illuminate\Support\Facades\Route;
+ 
+ /*
+@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\Route;
+ | routes are loaded by the bootstrap/app.php file and all of them will
+ | be assigned to the "api" middleware group. Make something great!
+ |
++|
+ */
+ 
+ Route::middleware('auth:sanctum')->name('api.')->group(function () {
+@@ -22,4 +24,12 @@ Route::middleware('auth:sanctum')->name('api.')->group(function () {
+ 
+     // vaults
+     Route::apiResource('vaults', VaultController::class);
++
++    // contact imports
++    Route::get('import', [ImportController::class, 'index'])->name('import.index');
++    Route::post('import', [ImportController::class, 'store'])->name('import.store');
++    Route::get('import/{id}', [ImportController::class, 'show'])->name('import.show');
++    Route::post('import/{id}/cancel', [ImportController::class, 'cancel'])->name('import.cancel');
++    Route::get('import/{id}/errors', [ImportController::class, 'errors'])->name('import.errors');
++    Route::get('import/{id}/errors.csv', [ImportController::class, 'downloadErrorCsv'])->name('import.errors.csv');
+ });

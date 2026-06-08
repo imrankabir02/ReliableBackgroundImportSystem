@@ -1,0 +1,14 @@
+diff --git a/routes/web.php b/routes/web.php
+index c97e97d1..b5d84e46 100644
+--- a/routes/web.php
++++ b/routes/web.php
+@@ -236,6 +236,9 @@ Route::middleware([
+             Route::post('lifeMetrics/{metric}', [LifeMetricContactController::class, 'store'])->name('vault.life_metrics.contact.store');
+             Route::delete('lifeMetrics/{metric}', [LifeMetricController::class, 'destroy'])->name('vault.life_metrics.destroy');
+ 
++            // contact import
++            Route::get('import', [\App\Http\Controllers\ImportWebController::class, 'show'])->name('vault.import.show');
++
+             // vault contacts
+             Route::prefix('contacts')->group(function () {
+                 Route::get('', [ContactController::class, 'index'])->name('contact.index');

@@ -1,0 +1,10 @@
+diff --git a/routes/console.php b/routes/console.php
+index 33487536..17f4194b 100644
+--- a/routes/console.php
++++ b/routes/console.php
+@@ -27,3 +27,5 @@ Schedule::job(UpdateAddressBooks::class, 'hourly');
+ Schedule::job(ProcessScheduledContactReminders::class, 'minutes', 1);
+ Schedule::job(CleanSyncToken::class, 'daily');
+ Schedule::job(CleanLogs::class, 'daily');
++Schedule::command('import:recover-stuck', 'hourly');
++
